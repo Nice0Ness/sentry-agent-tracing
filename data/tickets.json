@@ -1,0 +1,7 @@
+[
+  {"id": "T-1001", "customer": "alice@example.com", "message": "Where is my order ORD-1042? It was due yesterday."},
+  {"id": "T-1002", "customer": "bob@example.com", "message": "ORD-2001 arrived damaged, I want a refund."},
+  {"id": "T-1003", "customer": "carol@example.com", "message": "Please change the shipping address on ORD-3003."},
+  {"id": "T-1004", "customer": "dave@example.com", "message": "I was charged twice for ORD-4044."},
+  {"id": "T-1005", "customer": "erin@example.com", "message": "Where is my order ORD-9999?"}
+]

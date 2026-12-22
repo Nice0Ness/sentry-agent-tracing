@@ -1,0 +1,178 @@
+{
+  "agent": "v2",
+  "tickets": 5,
+  "replies": 1,
+  "escalations": 4,
+  "errors": 0,
+  "model_calls": 6,
+  "input_tokens": 830,
+  "output_tokens": 82,
+  "tool_calls_total": 7,
+  "tool_calls_unique": 7,
+  "results": [
+    {
+      "ticket": "T-1001",
+      "intent": "order_status",
+      "steps": [
+        {
+          "intent": "order_status"
+        },
+        {
+          "tool": "get_order",
+          "args": {
+            "order_id": "ORD-1042"
+          },
+          "ok": true
+        },
+        {
+          "draft_attempt": 0,
+          "valid": true,
+          "text": "Hi Alice, your order ORD-1042 is in_transit with NZ Post, tracking number NZ987654321. Expected to arrive by 2026-12-24."
+        },
+        {
+          "tool": "draft_reply",
+          "args": {
+            "ticket_id": "T-1001",
+            "message": "Hi Alice, your order ORD-1042 is in_transit with NZ Post, tracking number NZ987654321. Expected to arrive by 2026-12-24."
+          }
+        }
+      ],
+      "reply": "Hi Alice, your order ORD-1042 is in_transit with NZ Post, tracking number NZ987654321. Expected to arrive by 2026-12-24.",
+      "escalated": null,
+      "error": null,
+      "trace_id": "af7abaacda8747059bd658cf826ed5ae",
+      "models": 2,
+      "input_tokens": 250,
+      "output_tokens": 56
+    },
+    {
+      "ticket": "T-1002",
+      "intent": "refund",
+      "steps": [
+        {
+          "intent": "refund"
+        },
+        {
+          "tool": "escalate",
+          "args": {
+            "ticket_id": "T-1002",
+            "reason": "refund_request"
+          }
+        }
+      ],
+      "reply": null,
+      "escalated": "refund_request",
+      "error": null,
+      "trace_id": "1fb1a1f654cf4062a9b285fb224e4058",
+      "models": 1,
+      "input_tokens": 146,
+      "output_tokens": 6
+    },
+    {
+      "ticket": "T-1003",
+      "intent": "address_change",
+      "steps": [
+        {
+          "intent": "address_change"
+        },
+        {
+          "tool": "escalate",
+          "args": {
+            "ticket_id": "T-1003",
+            "reason": "address_change_request"
+          }
+        }
+      ],
+      "reply": null,
+      "escalated": "address_change_request",
+      "error": null,
+      "trace_id": "f08ed2b47e924cbfb1e0232b4f204d76",
+      "models": 1,
+      "input_tokens": 146,
+      "output_tokens": 7
+    },
+    {
+      "ticket": "T-1004",
+      "intent": "billing",
+      "steps": [
+        {
+          "intent": "billing"
+        },
+        {
+          "tool": "escalate",
+          "args": {
+            "ticket_id": "T-1004",
+            "reason": "billing_dispute"
+          }
+        }
+      ],
+      "reply": null,
+      "escalated": "billing_dispute",
+      "error": null,
+      "trace_id": "8340bf3086ee4a7683d507515d95e4c9",
+      "models": 1,
+      "input_tokens": 145,
+      "output_tokens": 6
+    },
+    {
+      "ticket": "T-1005",
+      "intent": "order_status",
+      "steps": [
+        {
+          "intent": "order_status"
+        },
+        {
+          "tool": "get_order",
+          "args": {
+            "order_id": "ORD-9999"
+          },
+          "ok": false
+        },
+        {
+          "tool": "escalate",
+          "args": {
+            "ticket_id": "T-1005",
+            "reason": "tool_error:order_not_found"
+          }
+        }
+      ],
+      "reply": null,
+      "escalated": "tool_error:order_not_found",
+      "error": null,
+      "trace_id": "cad25a9d0180465c8ca91125dcf83439",
+      "models": 1,
+      "input_tokens": 143,
+      "output_tokens": 7
+    }
+  ],
+  "tool_calls": [
+    [
+      "get_order",
+      "ORD-1042"
+    ],
+    [
+      "draft_reply",
+      "T-1001"
+    ],
+    [
+      "escalate",
+      "T-1002"
+    ],
+    [
+      "escalate",
+      "T-1003"
+    ],
+    [
+      "escalate",
+      "T-1004"
+    ],
+    [
+      "get_order",
+      "ORD-9999"
+    ],
+    [
+      "escalate",
+      "T-1005"
+    ]
+  ]
+}
